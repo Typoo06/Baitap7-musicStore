@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.0" xmlns="http://java.sun.com/xml/ns/javaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                        http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd">
+    <!--
+        web-app là phần tử gốc của file cấu hình web.
+        dòng lệnh đầu cho này biết ứng dụng tuân theo chuẩn Servlet 3.0,
+        các namespace xmlns, xsi, schemaLocation sử dụng khai báo để file XML hợp lệ theo chuẩn Java EE
+     -->
+
+    <!-- Khai báo Servlet: Đặt tên và chỉ ra class thực hiện Servlet -->
+    <servlet>
+        <servlet-name>DownloadServlet</servlet-name>
+        <servlet-class>murach.download.DownloadServlet</servlet-class>
+    </servlet>
+
+    <!-- Nói cho container biết khi user truy cập /download,
+        servlet DownloadServlet sẽ được gọi -->
+    <servlet-mapping>
+        <servlet-name>DownloadServlet</servlet-name>
+        <url-pattern>/download</url-pattern>
+    </servlet-mapping>
+
+    <!-- Cấu hình Session: thiết lập thời gian timeout cho mỗi session là 30mins,
+        nếu user không hoạt động quá 30mins -> session sẽ bị hủy -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- Khi user truy cập ứng dụng mà không chỉ rõ file cụ thể,
+        index.jsp sẽ được gọi -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>
